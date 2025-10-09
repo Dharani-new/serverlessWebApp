@@ -7,9 +7,10 @@ const inputWaveContainer = document.getElementById('input-wave-container');
 form.addEventListener('submit', (e) => {
     e.preventDefault();
     const name = nameInput.value.trim();
-    nameDisplay.innerHTML = '';
     inputWaveContainer.innerHTML = '';
-
+    greeting.classList.remove('show');
+    nameDisplay.textContent = 'Hello, '; // Add "Hello, " right away
+    
     if (name) {
         // Prepare wave spans over input
         nameInput.style.color = 'transparent';
@@ -25,14 +26,14 @@ form.addEventListener('submit', (e) => {
         inputWaveContainer.style.gap = '2px';
 
         // Animate each letter moving up to nameDisplay
-        let displayed = '';
+        let displayed = 'Hello, '; // Add "Hello, " to the animation
         Array.from(inputWaveContainer.children).forEach((span, idx) => {
             setTimeout(() => {
                 // Animate moving up
                 span.style.transform = 'translateY(-40px)';
                 span.style.opacity = '0';
-                displayed += span.textContent;
-                nameDisplay.textContent = displayed;
+                displayed += span.textContent; // Append letter to the displayed name
+                nameDisplay.textContent = displayed; // Update nameDisplay with the animated name
                 // Remove letter from input value
                 let arr = nameInput.value.split('');
                 arr[idx] = '';
@@ -45,12 +46,10 @@ form.addEventListener('submit', (e) => {
             nameInput.value = '';
             nameInput.style.color = '';
             inputWaveContainer.innerHTML = '';
+            greeting.classList.add('show');
         }, name.length * 300 + 500);
-
-        greeting.textContent = `Hello! Welcome Greetings Serverless Web App.`;
-        greeting.classList.add('show');
     } else {
-        greeting.textContent = "Please enter your name.";
+        // greeting.textContent = "Please enter your name.";
         greeting.classList.add('show');
     }
 });
@@ -60,10 +59,9 @@ const viewCountElement = document.getElementById('view-count');
 
 async function fetchViewCount() {
     try {
-        const response = await fetch('ayyyo_mno_url_nowww!');
+        const response = await fetch('need api gateway url!');
         if (response.ok) {
             const data = await response.json();
-            // If Lambda returns just the number:
             viewCountElement.textContent = `Views: ${data.views ?? data}`;
         } else {
             viewCountElement.textContent = 'Views: unavailable';
